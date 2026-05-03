@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Hub</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">PH</span>
+        <div>
+          <strong>Portfolio Hub</strong>
+          <small>Local wealth cockpit</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="active" data-view="overview">Overview</button>
+        <button data-view="holdings">Holdings</button>
+        <button data-view="imports">Imports</button>
+        <button data-view="news">News</button>
+        <button data-view="insights">Insights</button>
+      </nav>
+
+      <div class="privacy-note">
+        <span>Local-first</span>
+        <p>Your prototype data stays in this browser using local storage.</p>
+      </div>
+    </aside>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Unified portfolio</p>
+          <h1>Track Groww, Zerodha smallcases, and IBKR in one place.</h1>
+        </div>
+        <div class="top-actions">
+          <button id="seedDataBtn" title="Reload sample data">Sample</button>
+          <button id="clearDataBtn" title="Clear browser holdings data">Clear</button>
+          <button id="exportBtn" title="Export current prototype data">Export</button>
+        </div>
+      </header>
+
+      <section class="view active" id="overview">
+        <div class="metric-grid">
+          <article class="metric">
+            <span>Total value</span>
+            <strong id="totalValue">--</strong>
+            <small id="totalGain">--</small>
+          </article>
+          <article class="metric">
+            <span>Indian equity</span>
+            <strong id="equityValue">--</strong>
+            <small>Groww + Zerodha</small>
+          </article>
+          <article class="metric">
+            <span>Mutual funds</span>
+            <strong id="mfValue">--</strong>
+            <small>Groww import + AMFI NAV</small>
+          </article>
+          <article class="metric">
+            <span>International</span>
+            <strong id="intlValue">--</strong>
+            <small>IBKR ready</small>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <section class="panel allocation-panel">
+            <div class="panel-heading">
+              <h2>Allocation</h2>
+              <span id="allocationStatus">Balanced</span>
+            </div>
+            <div class="allocation-wrap">
+              <div class="donut" id="allocationDonut"></div>
+              <div class="legend" id="allocationLegend"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Connection Plan</h2>
+              <span>Zero-cost v1</span>
+            </div>
+            <div class="connect-list" id="connectList"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>All Holdings</h2>
+            <button class="ghost" data-view-jump="holdings">View all</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Holding</th>
+                  <th>Source</th>
+                  <th>Type</th>
+                  <th>Current</th>
+                  <th>Gain</th>
+                  <th>Weight</th>
+                </tr>
+              </thead>
+              <tbody id="watchlistRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="holdings">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Holdings</h2>
+              <p class="panel-subtitle" id="holdingsCount">Showing 0 holdings</p>
+            </div>
+            <div class="filters">
+              <select id="sourceFilter" aria-label="Filter by source">
+                <option value="all">All sources</option>
+                <option value="Groww">Groww</option>
+                <option value="Zerodha">Zerodha</option>
+                <option value="IBKR">IBKR</option>
+              </select>
+              <select id="typeFilter" aria-label="Filter by asset type">
+                <option value="all">All assets</option>
+                <option value="Equity">Equity</option>
+                <option value="Mutual Fund">Mutual Fund</option>
+                <option value="International">International</option>
+              </select>
+            </div>
+          </div>
+          <div class="metric-grid" id="holdingsSummary">
+            <div class="metric">
+              <small>Invested</small>
+              <strong id="holdingInvested">--</strong>
+            </div>
+            <div class="metric">
+              <small>Current Value</small>
+              <strong id="holdingCurrentValue">--</strong>
+            </div>
+            <div class="metric">
+              <small>Returns</small>
+              <strong id="holdingReturns">--</strong>
+            </div>
+            <div class="metric">
+              <small>XIRR</small>
+              <strong id="holdingXirr">--</strong>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort-key="name">Name <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="source">Source <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="type">Bucket <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="units">Units <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="avgCost">Avg cost <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="price">LTP/NAV <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="value">Value <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="gain">P&L <span class="sort-indicator"></span></th>
+                  <th class="sortable" data-sort-key="weight">Weight <span class="sort-indicator"></span></th>
+                </tr>
+              </thead>
+              <tbody id="holdingRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="imports">
+        <section class="panel import-panel">
+          <div class="panel-heading">
+            <h2>Imports & Integrations</h2>
+            <span>Manual now, API later</span>
+          </div>
+
+          <div class="broker-status" id="zerodhaStatus">
+            <div>
+              <strong>Zerodha</strong>
+              <p>Checking local backend...</p>
+            </div>
+            <div class="broker-actions">
+              <button id="connectZerodhaBtn" type="button">Connect Zerodha</button>
+              <button id="syncZerodhaBtn" type="button" class="secondary">Sync Holdings</button>
+            </div>
+          </div>
+
+          <div class="broker-status" id="growwStatus">
+            <div>
+              <strong>Groww</strong>
+              <p>Checking local backend...</p>
+            </div>
+            <div class="broker-actions">
+              <button id="connectGrowwBtn" type="button">Generate Token</button>
+              <button id="syncGrowwBtn" type="button" class="secondary">Sync Stocks</button>
+            </div>
+          </div>
+
+          <div class="import-grid">
+            <article>
+              <h3>Groww</h3>
+              <p>Sync DEMAT stock holdings through Groww Trading API. Mutual funds still need CAS or statement import.</p>
+              <button class="secondary" id="downloadMfTemplateBtn" type="button">MF CSV Template</button>
+              <button class="secondary" id="syncMfStatementBtn" type="button">Sync MF Statement</button>
+              <button class="secondary" id="importMfBtn" type="button">Import MF CSV</button>
+              <input id="mfCsvInput" type="file" accept=".csv,text/csv" hidden />
+              <small id="mfImportStatus"></small>
+            </article>
+            <article>
+              <h3>Zerodha smallcase</h3>
+              <p>Pull demat holdings through Kite when enabled, then map securities to smallcase baskets inside this app.</p>
+              <button class="secondary" id="smallcaseMapBtn" type="button">Map smallcase</button>
+            </article>
+            <article>
+              <h3>Interactive Brokers</h3>
+              <p>Start with activity statement import. Add Client Portal API once you want live account sync on your Mac.</p>
+              <button class="secondary">Prepare IBKR</button>
+            </article>
+          </div>
+
+          <form id="holdingForm" class="holding-form">
+            <h3>Add a Holding</h3>
+            <input name="name" placeholder="Name" required />
+            <select name="source">
+              <option>Groww</option>
+              <option>Zerodha</option>
+              <option>IBKR</option>
+            </select>
+            <select name="type">
+              <option>Equity</option>
+              <option>Mutual Fund</option>
+              <option>International</option>
+            </select>
+            <input name="units" type="number" min="0" step="0.001" placeholder="Units" required />
+            <input name="avgCost" type="number" min="0" step="0.01" placeholder="Avg cost" required />
+            <input name="price" type="number" min="0" step="0.01" placeholder="Current price/NAV" required />
+            <button type="submit">Add</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="view" id="news">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Holding News</h2>
+            <span>Matched to portfolio</span>
+          </div>
+          <div class="news-list" id="newsList"></div>
+        </section>
+      </section>
+
+      <section class="view" id="insights">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Suggestions</h2>
+            <span>Rules-based, not advice</span>
+          </div>
+          <div class="insight-list" id="insightList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

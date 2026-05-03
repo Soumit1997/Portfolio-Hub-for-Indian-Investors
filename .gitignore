@@ -1,0 +1,7 @@
+.env
+data/
+
+# Local files
+.DS_Store
+tmp-mf-import/node_modules
+node_modules
